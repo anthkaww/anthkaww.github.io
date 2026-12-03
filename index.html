@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartika Dwi Putri | Portofolio</title>
+<meta name="description" content="Portofolio Kartika Dwi Putri, mahasiswa D3 Sistem Informasi Akuntansi Telkom University. Web development, database, dan pengujian sistem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0e12;
+    --surface: #15171d;
+    --surface-2: #1c1f27;
+    --line: #262a34;
+    --text: #e8e8ec;
+    --muted: #9a9cab;
+    --accent: #b9a6ff;
+    --accent-ink: #14111f;
+    --radius: 14px;
+    --max: 1080px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65; font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  /* nav */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(13,14,18,.82); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .logo { font-weight: 800; letter-spacing: .04em; }
+  .logo span { color: var(--accent); }
+  .links { display: flex; gap: 24px; list-style: none; font-size: 14px; color: var(--muted); }
+  .links a:hover { color: var(--text); }
+  .lang {
+    display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; font-size: 13px; font-weight: 600;
+  }
+  .lang button {
+    background: none; border: 0; color: var(--muted); padding: 4px 12px; border-radius: 999px; cursor: pointer; font: inherit;
+  }
+  .lang button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+  /* hero */
+  .hero { padding-block: 96px 80px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: center; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 16px; }
+  h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.05; font-weight: 800; letter-spacing: -.02em; margin-bottom: 20px; }
+  .hero p.lead { color: var(--muted); font-size: 18px; max-width: 520px; margin-bottom: 32px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px;
+    font-weight: 600; font-size: 15px; border: 1px solid var(--line); transition: .2s;
+  }
+  .btn:hover { border-color: var(--muted); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .photo {
+    aspect-ratio: 1; border-radius: 28px; overflow: hidden; border: 1px solid var(--line);
+    max-width: 380px; justify-self: end; width: 100%;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); margin-top: 28px; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: #5ee39a; box-shadow: 0 0 0 4px rgba(94,227,154,.15); }
+
+  /* sections */
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 28px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 8px; }
+  .sub { color: var(--muted); margin-bottom: 40px; }
+  .num { color: var(--accent); font-size: 14px; font-weight: 600; margin-bottom: 8px; display: block; }
+
+  .about { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; }
+  .about p { color: #c9cad3; margin-bottom: 16px; }
+  .facts { display: grid; gap: 12px; align-content: start; }
+  .fact { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .fact b { display: block; font-size: 24px; font-weight: 700; }
+  .fact span { color: var(--muted); font-size: 14px; }
+
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .card h3 { font-size: 16px; margin-bottom: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+  .chips li { font-size: 13px; padding: 5px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: #d4d5dd; }
+
+  .project { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; margin-bottom: 64px; }
+  .project:last-child { margin-bottom: 0; }
+  .project.flip .shots { order: 2; }
+  .shots { display: grid; gap: 12px; }
+  .shots.two { grid-template-columns: 1fr 1fr; }
+  .shots a { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+  .shots img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; transition: transform .4s; }
+  .shots a:hover img { transform: scale(1.03); }
+  .project h3 { font-size: 24px; margin-bottom: 6px; }
+  .role { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+  .project p { color: #c9cad3; margin-bottom: 16px; }
+  .project ul.points { color: #c9cad3; padding-left: 18px; margin-bottom: 18px; }
+  .badge {
+    display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: rgba(185,166,255,.14); color: var(--accent); margin-bottom: 14px; letter-spacing: .03em;
+  }
+
+  .timeline { display: grid; gap: 16px; }
+  .item { display: grid; grid-template-columns: 180px 1fr; gap: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .item .when { color: var(--muted); font-size: 14px; }
+  .item h3 { font-size: 17px; }
+  .item .org { color: var(--accent); font-size: 14px; margin-bottom: 8px; }
+  .item ul { color: #c9cad3; padding-left: 18px; font-size: 15px; }
+
+  .certs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; list-style: none; }
+  .cert { display: flex; justify-content: space-between; align-items: center; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  a.cert:hover { border-color: var(--muted); }
+  .cert b { display: block; font-size: 15px; font-weight: 600; }
+  .cert span { color: var(--muted); font-size: 13px; }
+  .cert .go { color: var(--accent); font-size: 13px; font-weight: 600; white-space: nowrap; }
+
+  .contact { text-align: center; }
+  .contact h2 { font-size: clamp(28px, 4vw, 40px); }
+  .contact .sub { max-width: 520px; margin: 0 auto 32px; }
+  .socials { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 13px; text-align: center; }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  @media (max-width: 820px) {
+    .links { display: none; }
+    .hero { grid-template-columns: 1fr; padding-block: 56px; gap: 40px; }
+    .photo { justify-self: start; max-width: 220px; order: -1; }
+    .about, .project { grid-template-columns: 1fr; gap: 28px; }
+    .project.flip .shots { order: 0; }
+    .skills, .certs { grid-template-columns: 1fr; }
+    .item { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="Navigasi utama">
+    <a href="#top" class="logo">KDP<span>.</span></a>
+    <ul class="links">
+      <li><a href="#tentang" data-en="About">Tentang</a></li>
+      <li><a href="#skill" data-en="Skills">Skill</a></li>
+      <li><a href="#proyek" data-en="Projects">Proyek</a></li>
+      <li><a href="#pengalaman" data-en="Experience">Pengalaman</a></li>
+      <li><a href="#sertifikat" data-en="Certificates">Sertifikat</a></li>
+      <li><a href="#kontak" data-en="Contact">Kontak</a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Bahasa / Language">
+      <button type="button" data-lang="id" aria-pressed="true">ID</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow" data-en="Accounting Information Systems Student">Mahasiswa Sistem Informasi Akuntansi</p>
+      <h1>Kartika Dwi Putri</h1>
+      <p class="lead" data-en="I build web-based information systems, from database to dashboard, and test them until they work the way users need.">Saya membangun sistem informasi berbasis web, mulai dari database sampai dashboard, lalu mengujinya sampai berjalan sesuai kebutuhan pengguna.</p>
+      <div class="btns">
+        <a class="btn primary" href="#proyek" data-en="View projects">Lihat proyek</a>
+        <a class="btn" href="assets/CV-Kartika-Dwi-Putri.pdf" download data-en="Download CV">Unduh CV</a>
+      </div>
+      <p class="status"><i aria-hidden="true"></i><span data-en="Open to internship opportunities">Terbuka untuk kesempatan magang</span></p>
+    </div>
+    <div class="photo">
+      <img src="assets/foto.jpg" alt="Foto Kartika Dwi Putri" width="600" height="600">
+    </div>
+  </div>
+
+  <section id="tentang">
+    <div class="wrap about reveal">
+      <div>
+        <span class="num">01</span>
+        <h2 data-en="About me">Tentang saya</h2>
+        <p data-en="I am a Diploma (D3) student in Accounting Information Systems at Telkom University, Bandung. My focus is on technology and information systems: building websites, implementing databases, and testing systems through academic projects.">Saya mahasiswa D3 Sistem Informasi Akuntansi di Telkom University, Bandung. Fokus saya ada di teknologi dan sistem informasi: membangun website, mengimplementasikan database, dan menguji sistem lewat berbagai proyek akademik.</p>
+        <p data-en="Because I study both accounting and IT, I enjoy turning business processes, such as stock, sales, and reports, into systems that are easy to use. I am now looking for an internship to learn how this work is done in a real company.">Karena belajar akuntansi sekaligus TI, saya senang mengubah proses bisnis seperti stok, penjualan, dan laporan menjadi sistem yang mudah dipakai. Saat ini saya mencari tempat magang untuk belajar langsung bagaimana pekerjaan ini dilakukan di perusahaan.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>3.31</b><span data-en="GPA out of 4.00">IPK dari 4.00</span></div>
+        <div class="fact"><b>HKI 2025</b><span data-en="Registered copyright for KNIT RAJUT">Hak cipta terdaftar untuk KNIT RAJUT</span></div>
+        <div class="fact"><b>Telkom University</b><span data-en="D3 Accounting Information Systems">D3 Sistem Informasi Akuntansi</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skill">
+    <div class="wrap reveal">
+      <span class="num">02</span>
+      <h2 data-en="Skills">Skill</h2>
+      <p class="sub" data-en="Tools and concepts I have used in projects and coursework.">Teknologi dan konsep yang sudah saya pakai di proyek dan perkuliahan.</p>
+      <div class="skills">
+        <div class="card">
+          <h3 data-en="Web development">Pengembangan web</h3>
+          <ul class="chips"><li>HTML</li><li>CSS</li><li>PHP</li><li>Laravel</li><li>MySQL</li></ul>
+        </div>
+        <div class="card">
+          <h3 data-en="Systems & business">Sistem & bisnis</h3>
+          <ul class="chips">
+            <li data-en="System analysis">Analisis sistem</li>
+            <li data-en="System testing">Pengujian sistem</li>
+            <li data-en="Documentation">Dokumentasi</li>
+            <li>SAP / ERP</li>
+            <li>Cloud computing</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 data-en="Productivity & design">Produktivitas & desain</h3>
+          <ul class="chips"><li>Microsoft Excel</li><li>Microsoft Word</li><li>Google Sheets</li><li>Canva</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyek">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="num">03</span>
+        <h2 data-en="Projects">Proyek</h2>
+        <p class="sub" data-en="Academic projects I built with my team.">Proyek akademik yang saya kerjakan bersama tim.</p>
+      </div>
+
+      <article class="project reveal">
+        <div class="shots two">
+          <a href="assets/knit-login.jpg" target="_blank" rel="noopener"><img src="assets/knit-login.jpg" alt="Halaman login KNIT RAJUT" loading="lazy"></a>
+          <a href="assets/knit-dashboard.jpg" target="_blank" rel="noopener"><img src="assets/knit-dashboard.jpg" alt="Dashboard KNIT RAJUT" loading="lazy"></a>
+        </div>
+        <div>
+          <span class="badge" data-en="REGISTERED COPYRIGHT (HKI) 2025">HAK CIPTA (HKI) 2025</span>
+          <h3>KNIT RAJUT</h3>
+          <p class="role" data-en="Web Developer · Academic project">Web Developer · Proyek akademik</p>
+          <p data-en="A web-based information system for a knitting business. It manages users, products, incoming and outgoing goods, payments, and stock reports in one place.">Sistem informasi berbasis web untuk usaha rajut. Sistem ini mengelola data pengguna, produk, barang masuk dan keluar, pembayaran, serta laporan stok di satu tempat.</p>
+          <ul class="points">
+            <li data-en="Built features and tested the application">Mengembangkan fitur dan menguji aplikasi</li>
+            <li data-en="Wrote project documentation and system evaluation">Menyusun dokumentasi proyek dan evaluasi sistem</li>
+            <li data-en="Registered as a computer program copyright with DJKI (no. 000909621)">Tercatat sebagai hak cipta program komputer di DJKI (no. 000909621)</li>
+          </ul>
+          <ul class="chips"><li>HTML</li><li>CSS</li><li>PHP</li><li>MySQL</li><li>Laravel</li></ul>
+        </div>
+      </article>
+
+      <article class="project flip reveal">
+        <div class="shots">
+          <a href="assets/static-dashboard.jpg" target="_blank" rel="noopener"><img src="assets/static-dashboard.jpg" alt="Dashboard STATIC Cinema Management System" loading="lazy"></a>
+        </div>
+        <div>
+          <h3>STATIC Cinema Management System</h3>
+          <p class="role" data-en="Web Developer · Academic project">Web Developer · Proyek akademik</p>
+          <p data-en="A web application for running cinema operations: films, studios, showtimes, seats, ticket sales, and operational reports.">Aplikasi web untuk mengelola operasional bioskop: film, studio, jadwal tayang, kursi, penjualan tiket, dan laporan operasional.</p>
+          <ul class="points">
+            <li data-en="Built the user interface and data management features">Mengembangkan antarmuka pengguna dan fitur manajemen data</li>
+            <li data-en="Created the dashboard for films, studios, showtimes, and transactions">Membuat dashboard untuk film, studio, jadwal tayang, dan transaksi</li>
+            <li data-en="Implemented reports and data monitoring, then tested the system with the team">Mengimplementasikan laporan dan monitoring data, lalu menguji sistem bersama tim</li>
+          </ul>
+          <ul class="chips"><li>HTML</li><li>CSS</li><li>PHP</li><li>MySQL</li><li>Laravel</li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="pengalaman">
+    <div class="wrap reveal">
+      <span class="num">04</span>
+      <h2 data-en="Education & experience">Pendidikan & pengalaman</h2>
+      <p class="sub" data-en="Where I study and what I have done outside class.">Tempat saya belajar dan kegiatan di luar kelas.</p>
+      <div class="timeline">
+        <div class="item">
+          <p class="when" data-en="Since Sep 2024">Sejak Sep 2024</p>
+          <div>
+            <h3 data-en="Diploma (D3), Accounting Information Systems">D3 Sistem Informasi Akuntansi</h3>
+            <p class="org">Telkom University, Bandung</p>
+            <ul><li data-en="GPA 3.31 / 4.00">IPK 3.31 / 4.00</li></ul>
+          </div>
+        </div>
+        <div class="item">
+          <p class="when" data-en="Aug – Oct 2023">Agu – Okt 2023</p>
+          <div>
+            <h3 data-en="Head of Ticketing">Ketua Ticketing</h3>
+            <p class="org">Green Competition</p>
+            <ul>
+              <li data-en="Designed event tickets in Canva">Mendesain tiket acara dengan Canva</li>
+              <li data-en="Managed ticket distribution to participants">Mengelola distribusi tiket ke peserta</li>
+              <li data-en="Handled participant administration and records">Membantu administrasi dan pendataan peserta</li>
+              <li data-en="Coordinated with other committee divisions">Berkoordinasi dengan divisi panitia lain</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sertifikat">
+    <div class="wrap reveal">
+      <span class="num">05</span>
+      <h2 data-en="Certificates">Sertifikat</h2>
+      <p class="sub" data-en="Copyright, courses, and training I have completed.">Hak cipta, kursus, dan pelatihan yang sudah saya selesaikan.</p>
+      <ul class="certs">
+        <li class="cert"><div><b data-en="Copyright: KNIT RAJUT (computer program)">Hak Cipta: KNIT RAJUT (program komputer)</b><span data-en="DJKI, Ministry of Law · 2025 · No. 000909621">DJKI Kementerian Hukum · 2025 · No. 000909621</span></div></li>
+        <li class="cert"><div><b>SAP01 – SAP Overview</b><span>SAP University Partnership Program (EDUGATE) · 2026</span></div></li>
+        <li><a class="cert" href="assets/sertifikat-cloud-computing.pdf" target="_blank" rel="noopener"><div><b>Introduction to Cloud Computing</b><span>Digital Talent Scholarship KOMDIGI · 2025</span></div><span class="go" data-en="View ↗">Lihat ↗</span></a></li>
+        <li><a class="cert" href="assets/sertifikat-ai-engineer.pdf" target="_blank" rel="noopener"><div><b>AI Engineer for Milenial</b><span>Digital Talent Scholarship KOMDIGI · 2025</span></div><span class="go" data-en="View ↗">Lihat ↗</span></a></li>
+        <li><a class="cert" href="assets/sertifikat-ethical-hacker.pdf" target="_blank" rel="noopener"><div><b>Ethical Hacker for Dummies</b><span>Digital Talent Scholarship KOMDIGI · 2025</span></div><span class="go" data-en="View ↗">Lihat ↗</span></a></li>
+        <li><a class="cert" href="assets/sertifikat-social-media.pdf" target="_blank" rel="noopener"><div><b>Social Media Management untuk Brand Digital</b><span>Digital Talent Scholarship KOMDIGI · 2025</span></div><span class="go" data-en="View ↗">Lihat ↗</span></a></li>
+        <li><a class="cert" href="assets/sertifikat-branding.pdf" target="_blank" rel="noopener"><div><b>Branding Institusi untuk Instansi Pemerintah</b><span>Digital Talent Scholarship KOMDIGI · 2025</span></div><span class="go" data-en="View ↗">Lihat ↗</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="kontak">
+    <div class="wrap contact reveal">
+      <span class="num">06</span>
+      <h2 data-en="Let's talk">Mari terhubung</h2>
+      <p class="sub" data-en="Have an internship opening or want to discuss a project? Email me or reach out on any of the platforms below.">Punya lowongan magang atau ingin berdiskusi soal proyek? Kirim email atau hubungi saya lewat salah satu platform di bawah.</p>
+      <div class="socials">
+        <a class="btn primary" href="mailto:dwiputrikartika@gmail.com">dwiputrikartika@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/kartika-dwi-putri" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/anthkaww" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.instagram.com/tikaadwp" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Kartika Dwi Putri</div>
+</footer>
+
+<script>
+  // Bilingual: Indonesian text lives in the HTML, English in data-en.
+  const nodes = document.querySelectorAll('[data-en]');
+  nodes.forEach(n => n.dataset.id = n.textContent);
+  function setLang(lang) {
+    nodes.forEach(n => n.textContent = lang === 'en' ? n.dataset.en : n.dataset.id);
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  if (saved === 'en') setLang('en');
+
+  // Fade sections in as they scroll into view.
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
